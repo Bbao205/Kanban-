@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng Quản lý Công việc Kanban - Đại Nam University</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>HỆ THỐNG QUẢN LÝ TIẾN ĐỘ CÔNG VIỆC KANBAN</h1>
+    <p>Bài Tập Lớn - Học phần: Thiết kế, Lập trình Front-End | DNU</p>
+</header>
+
+<div class="task-form">
+    <input type="text" id="task-input" placeholder="Nhập tên công việc cần làm...">
+    <button id="btn-add">Thêm việc</button>
+</div>
+
+<div class="kanban-board">
+
+    <div class="kanban-column col-todo">
+        <div class="column-header">
+            <span>CẦN LÀM (TO DO)</span>
+        </div>
+
+        <div class="task-list" id="todo" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="task-card" draggable="true" id="task-1" ondragstart="drag(event)">
+                <div class="task-content">Nghiên cứu tài liệu yêu cầu bài tập lớn</div>
+                <button class="btn-delete" onclick="deleteTask('task-1')">&times;</button>
+            </div>
+
+            <div class="task-card" draggable="true" id="task-2" ondragstart="drag(event)">
+                <div class="task-content">Thiết kế cấu trúc giao diện CSS Grid / Flexbox</div>
+                <button class="btn-delete" onclick="deleteTask('task-2')">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kanban-column col-progress">
+        <div class="column-header">
+            <span>ĐANG LÀM (IN PROGRESS)</span>
+        </div>
+
+        <div class="task-list" id="progress" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="task-card" draggable="true" id="task-3" ondragstart="drag(event)">
+                <div class="task-content">Xây dựng tính năng Kéo - Thả bằng JavaScript</div>
+                <button class="btn-delete" onclick="deleteTask('task-3')">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kanban-column col-done">
+        <div class="column-header">
+            <span>HOÀN THÀNH (DONE)</span>
+        </div>
+
+        <div class="task-list" id="done" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="task-card" draggable="true" id="task-4" ondragstart="drag(event)">
+                <div class="task-content">Khởi tạo thư mục mã nguồn Front-end trên GitHub</div>
+                <button class="btn-delete" onclick="deleteTask('task-4')">&times;</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
